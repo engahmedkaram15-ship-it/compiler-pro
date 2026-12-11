@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Mini C# Compiler Playground</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Mini C sharp compiler playground">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span><strong>Compiler Playground</strong><small>Mini C# · compiler design</small></span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">
+        <span aria-hidden="true">◐</span><span id="theme-label">Dark mode</span>
+      </button>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">LEARN BY COMPILING</p>
+        <h1>A tiny compiler, <span>one phase at a time.</span></h1>
+        <p class="intro-copy">Write a little C#, choose a compiler phase, and inspect what happens under the hood.</p>
+      </div>
+      <div class="language-pill"><span class="status-dot"></span> C# subset · ready</div>
+    </section>
+
+    <section class="workspace" aria-label="Compiler workspace">
+      <div class="panel editor-panel">
+        <div class="panel-heading">
+          <div class="panel-title"><span class="file-icon" aria-hidden="true">▤</span><h2>Source code</h2></div>
+          <span class="file-name">Program.cs</span>
+        </div>
+        <label class="sr-only" for="source-code">C# source code</label>
+        <textarea id="source-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="editor-hint"></textarea>
+        <div class="editor-footer">
+          <span id="editor-hint">Try editing the sample, then run a phase.</span>
+          <span>Plain C# subset</span>
+        </div>
+      </div>
+
+      <div class="panel output-panel">
+        <div class="panel-heading output-heading">
+          <div class="panel-title"><span class="output-icon" aria-hidden="true">◉</span><h2 id="output-title">Compiler output</h2></div>
+          <span class="phase-chip" id="phase-chip">READY</span>
+        </div>
+        <div class="output-content" id="output" aria-live="polite">
+          <div class="welcome-state">
+            <div class="welcome-glyph" aria-hidden="true">λ</div>
+            <h3>Your output appears here</h3>
+            <p>Choose any compiler phase below to get started.</p>
+          </div>
+        </div>
+        <div class="output-footer"><span id="output-status"><span class="status-dot"></span> Waiting for input</span><span>Mini C# Compiler</span></div>
+      </div>
+    </section>
+
+    <section class="phases-section" aria-label="Compiler phases">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE COMPILER PIPELINE</p><h2>Choose a phase</h2></div>
+        <span class="section-note">Run phases individually to inspect each step</span>
+      </div>
+      <div class="phase-grid">
+        <button class="phase-button" type="button" data-phase="lexical">
+          <span class="phase-number">01</span><span class="phase-button-copy"><strong>Lexical Analysis</strong><small>Tokens &amp; lexemes</small></span><span class="phase-arrow">↗</span>
+        </button>
+        <button class="phase-button" type="button" data-phase="syntax">
+          <span class="phase-number">02</span><span class="phase-button-copy"><strong>Syntax Analysis</strong><small>Recursive-descent AST</small></span><span class="phase-arrow">↗</span>
+        </button>
+        <button class="phase-button" type="button" data-phase="semantic">
+          <span class="phase-number">03</span><span class="phase-button-copy"><strong>Semantic Analysis</strong><small>Types &amp; scope checks</small></span><span class="phase-arrow">↗</span>
+        </button>
+        <button class="phase-button" type="button" data-phase="symbols">
+          <span class="phase-number">04</span><span class="phase-button-copy"><strong>Symbol Table</strong><small>Names &amp; declarations</small></span><span class="phase-arrow">↗</span>
+        </button>
+        <button class="phase-button" type="button" data-phase="intermediate">
+          <span class="phase-number">05</span><span class="phase-button-copy"><strong>Intermediate Code</strong><small>Three-address code</small></span><span class="phase-arrow">↗</span>
+        </button>
+        <button class="phase-button" type="button" data-phase="optimization">
+          <span class="phase-number">06</span><span class="phase-button-copy"><strong>Code Optimization</strong><small>Fold, propagate, remove</small></span><span class="phase-arrow">↗</span>
+        </button>
+        <button class="phase-button" type="button" data-phase="generation">
+          <span class="phase-number">07</span><span class="phase-button-copy"><strong>Code Generation</strong><small>Assembly-like output</small></span><span class="phase-arrow">↗</span>
+        </button>
+      </div>
+    </section>
+    <footer class="page-footer"><span>Built for learning compiler design</span><span>Lexer → Parser → Semantic checks → IR → Optimization → Code</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
